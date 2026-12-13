@@ -25,6 +25,8 @@ import {
   PizzaIcon,
   QuestionIcon,
   SparkleIcon,
+  StarIcon,
+  TagIcon,
   TimerIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -1774,8 +1776,6 @@ const DecisionButtonModal = ({
 
     // -----------------------------------------------
     const StageOne = ({ shopType, setShopType }) => {
-      const [isDropDownMenuOpened, setIsDropDownMenuOpened] = useState(false);
-
       const handleShopTypeChanged = (e) => {
         e.preventDefault();
         const { value } = e.target;
@@ -1786,49 +1786,35 @@ const DecisionButtonModal = ({
       return (
         <div>
           <h2 style={{ textAlign: "center" }}>Let us help you decide</h2>
-          <br />
-          <button
-            className="decision-drop-down__btn"
-            onClick={() => setIsDropDownMenuOpened(!isDropDownMenuOpened)}
-          >
-            {shopType !== "" ? (
-              <>
-                {shopType}{" "}
-                {isDropDownMenuOpened ? <CaretUpIcon /> : <CaretDownIcon />}
-              </>
-            ) : (
-              <>
-                What are you after today?
-                {isDropDownMenuOpened ? <CaretUpIcon /> : <CaretDownIcon />}
-              </>
-            )}
-          </button>
 
-          {isDropDownMenuOpened && (
-            <div className="decision-drop-down-menu__wrapper">
-              <button
-                value="Cafe"
-                className={`decision-drop-down-menu__btn ${shopType === "Cafe" ? "activedropdownmenu" : ""}`}
-                onClick={(e) => handleShopTypeChanged(e)}
-              >
-                Cafe
-              </button>
-              <button
-                value="Restaurant"
-                className={`decision-drop-down-menu__btn ${shopType === "Restaurant" ? "activedropdownmenu" : ""}`}
-                onClick={(e) => handleShopTypeChanged(e)}
-              >
-                Restaurant
-              </button>
-              <button
-                value="Bakery"
-                className={`decision-drop-down-menu__btn ${shopType === "Bakery" ? "activedropdownmenu" : ""}`}
-                onClick={(e) => handleShopTypeChanged(e)}
-              >
-                Bakery
-              </button>
-            </div>
-          )}
+          <p style={{ textAlign: "center" }}>What are you after today?</p>
+
+          <div className="decision-drop-down-menu__wrapper">
+            <button
+              value="Cafe"
+              className={`decision-drop-down-menu__btn ${shopType === "Cafe" ? "activedropdownmenu" : ""}`}
+              onClick={(e) => handleShopTypeChanged(e)}
+            >
+              <CoffeeIcon />
+              Cafe
+            </button>
+            <button
+              value="Restaurant"
+              className={`decision-drop-down-menu__btn ${shopType === "Restaurant" ? "activedropdownmenu" : ""}`}
+              onClick={(e) => handleShopTypeChanged(e)}
+            >
+              <ForkKnifeIcon />
+              Restaurant
+            </button>
+            <button
+              value="Bakery"
+              className={`decision-drop-down-menu__btn ${shopType === "Bakery" ? "activedropdownmenu" : ""}`}
+              onClick={(e) => handleShopTypeChanged(e)}
+            >
+              <BreadIcon />
+              Bakery
+            </button>
+          </div>
 
           {shopType !== "" && (
             <button
@@ -1853,7 +1839,6 @@ const DecisionButtonModal = ({
       setIsLoadingDecisionResult,
       isLocationEnabled,
     }) => {
-      const [isDropDownMenuOpened, setIsDropDownMenuOpened] = useState(false);
       const [showLocationErrorMsg, setShowLocationErrorMsg] = useState(false);
 
       const handleShopTypeChanged = (e) => {
@@ -1939,49 +1924,32 @@ const DecisionButtonModal = ({
                 </p>
               </div>
             )}
-            <br />
-            <button
-              className="decision-drop-down__btn"
-              onClick={() => setIsDropDownMenuOpened(!isDropDownMenuOpened)}
-            >
-              {mostImportant !== "" ? (
-                <>
-                  {mostImportant}{" "}
-                  {isDropDownMenuOpened ? <CaretUpIcon /> : <CaretDownIcon />}
-                </>
-              ) : (
-                <>
-                  What is most important?
-                  {isDropDownMenuOpened ? <CaretUpIcon /> : <CaretDownIcon />}
-                </>
-              )}
-            </button>
 
-            {isDropDownMenuOpened && (
-              <div className="decision-drop-down-menu__wrapper">
-                <button
-                  value="Nearby"
-                  className={`decision-drop-down-menu__btn ${mostImportant === "Nearby" ? "activedropdownmenu" : ""}`}
-                  onClick={(e) => handleShopTypeChanged(e)}
-                >
-                  Nearby
-                </button>
-                <button
-                  value="Deals"
-                  className={`decision-drop-down-menu__btn ${mostImportant === "Deals" ? "activedropdownmenu" : ""}`}
-                  onClick={(e) => handleShopTypeChanged(e)}
-                >
-                  Deals
-                </button>
-                <button
-                  value="Aesthetic"
-                  className={`decision-drop-down-menu__btn ${mostImportant === "Aesthetic" ? "activedropdownmenu" : ""}`}
-                  onClick={(e) => handleShopTypeChanged(e)}
-                >
-                  Aesthetic
-                </button>
-              </div>
-            )}
+            <p style={{ textAlign: "center" }}>What is most important?</p>
+
+            <div className="decision-drop-down-menu__wrapper">
+              <button
+                value="Nearby"
+                className={`decision-drop-down-menu__btn ${mostImportant === "Nearby" ? "activedropdownmenu" : ""}`}
+                onClick={(e) => handleShopTypeChanged(e)}
+              >
+                <MapPinIcon /> Nearby
+              </button>
+              <button
+                value="Deals"
+                className={`decision-drop-down-menu__btn ${mostImportant === "Deals" ? "activedropdownmenu" : ""}`}
+                onClick={(e) => handleShopTypeChanged(e)}
+              >
+                <TagIcon /> Deals
+              </button>
+              <button
+                value="Aesthetic"
+                className={`decision-drop-down-menu__btn ${mostImportant === "Aesthetic" ? "activedropdownmenu" : ""}`}
+                onClick={(e) => handleShopTypeChanged(e)}
+              >
+                <StarIcon /> Aesthetic
+              </button>
+            </div>
 
             {mostImportant !== "" && showLocationErrorMsg === false ? (
               <button
