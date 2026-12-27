@@ -16,6 +16,7 @@ import Settings from "./components/Home/HomeAppStart/settings/Settings";
 import { Helmet } from "react-helmet-async";
 
 import "./App.css";
+import ErrorPage from "./components/ErrorPage/ErrorPage";
 function App() {
   posthog.capture("app_open");
 
@@ -47,7 +48,7 @@ function App() {
       <Routes>
         {/* <Route path="/" element={<Home />} /> */}
 
-        {isMobile ? (
+        {/* {isMobile ? (
           <Route
             path="/"
             element={
@@ -76,8 +77,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="map" element={<HomeMapStart />} />
           </>
-        )}
+        )} */}
+
         {/* <Route path="/app" element={<HomeAppStart />} /> */}
+        <Route path="/" element={<ErrorPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyContainer />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
       </Routes>
